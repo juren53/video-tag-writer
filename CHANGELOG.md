@@ -20,7 +20,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   window to the menu entry and its icon.
 - `assets/VTW.desktop` uses an `@PROJECT_DIR@` placeholder instead of a hard-coded
   home path; `install-desktop.sh` fills it in, honours `XDG_DATA_HOME`, and refuses
-  a project path containing `|`.
+  a project path containing `|`. The entry is listed once, under Sound & Video.
 
 ## VideoTagWriter [0.2.1] - 2026-11-12 1034 CST
 

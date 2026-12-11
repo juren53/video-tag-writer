@@ -52,6 +52,6 @@ case ":$PATH:" in
 esac
 
 echo "Installed $DEST_DESKTOP"
-echo "Video Tag Writer should now appear in the System Menu (Sound & Video / Accessories)."
+echo "Video Tag Writer should now appear in the System Menu (Sound & Video)."
 echo "Run it from a terminal with: vtw [file]"
 echo "If the menu entry does not show immediately, restart Cinnamon (Ctrl+Alt+Esc) or log out and back in."
