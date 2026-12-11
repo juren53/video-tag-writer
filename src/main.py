@@ -1,7 +1,7 @@
 """
 VideoTagWriter - Main application entry point.
 
-VideoTagWriter v0.2.1
+VideoTagWriter v0.2.2
 """
 
 import os
