@@ -18,6 +18,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   absolute before changing into the project folder (`vtw ./clip.mp4` works).
 - The app sets its desktop file name (`vtw`), so the taskbar and Wayland match the
   window to the menu entry and its icon.
+- `assets/VTW.desktop` uses an `@PROJECT_DIR@` placeholder instead of a hard-coded
+  home path; `install-desktop.sh` fills it in, honours `XDG_DATA_HOME`, and refuses
+  a project path containing `|`.
 
 ## VideoTagWriter [0.2.1] - 2026-11-12 1034 CST
 

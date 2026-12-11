@@ -8,7 +8,9 @@ set -e
 
 PROJECT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SRC_DESKTOP="$PROJECT_DIR/assets/VTW.desktop"
-APPS_DIR="$HOME/.local/share/applications"
+APPS_DIR="${XDG_DATA_HOME:-$HOME/.local/share}/applications"
+# The file name must match QApplication.setDesktopFileName("vtw") in src/main.py
+# (Wayland app_id). On X11 the window class is APP_NAME, hence StartupWMClass.
 DEST_DESKTOP="$APPS_DIR/vtw.desktop"
 BIN_DIR="$HOME/.local/bin"
 DEST_BIN="$BIN_DIR/vtw"
@@ -24,12 +26,13 @@ uninstall() {
 [[ "${1:-}" == "--uninstall" ]] && uninstall
 
 [[ -f "$SRC_DESKTOP" ]] || { echo "Missing $SRC_DESKTOP" >&2; exit 1; }
+[[ "$PROJECT_DIR" == *"|"* ]] && { echo "Project path contains '|': $PROJECT_DIR" >&2; exit 1; }
 
 chmod +x "$PROJECT_DIR/run.sh"
 mkdir -p "$APPS_DIR" "$BIN_DIR"
 
-# System Menu entry: rewrite the hard-coded paths to this checkout's location.
-sed "s|/home/juren/Projects/video-tag-writer|$PROJECT_DIR|g" "$SRC_DESKTOP" > "$DEST_DESKTOP"
+# System Menu entry: fill in this checkout's location.
+sed "s|@PROJECT_DIR@|$PROJECT_DIR|g" "$SRC_DESKTOP" > "$DEST_DESKTOP"
 chmod 644 "$DEST_DESKTOP"
 
 command -v desktop-file-validate >/dev/null 2>&1 && desktop-file-validate "$DEST_DESKTOP" || true
